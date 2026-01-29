@@ -4,7 +4,7 @@
 #   0 6 * * * /usr/bin/python3 /home/rjodouin/Documents/git/yt-channel-analyser/channel_monitor.py --config /home/rjodouin/Documents/git/yt-channel-analyser/config.yaml >> /var/log/yt_monitor.log 2>&1
 
 # YTScribe API key (or set YTSCRIBE_API_KEY environment variable)
-api_key: "yts__sydieDJ-F6kxXXXX"
+api_key: "yts__sydieDJ-XXX"
 
 # Path to channel list file (one @handle per line)
 channel_list: "./channels.txt"

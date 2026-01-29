@@ -18,6 +18,58 @@ This tool:
 - [ytscribe.ai](https://ytscribe.ai) API key
 - PyYAML (`pip install pyyaml`)
 
+## Optimizing Ollama Performance
+
+For best performance, configure Ollama with these environment variables via systemd:
+
+```bash
+sudo mkdir -p /etc/systemd/system/ollama.service.d
+sudo vim /etc/systemd/system/ollama.service.d/override.conf
+```
+
+Add the following content:
+
+```ini
+[Service]
+Environment="OLLAMA_KEEP_ALIVE=-1"
+Environment="OLLAMA_NUM_THREADS=16"
+Environment="OLLAMA_FLASH_ATTENTION=1"
+Environment="OLLAMA_GPU_LAYERS=99"
+```
+
+Then reload and restart:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart ollama
+```
+
+### Settings Explained
+
+| Variable | Value | Effect |
+|----------|-------|--------|
+| `OLLAMA_KEEP_ALIVE` | `-1` | Keep model in memory indefinitely (no reload delay) |
+| `OLLAMA_NUM_THREADS` | `16` | CPU threads for inference (adjust to your core count) |
+| `OLLAMA_FLASH_ATTENTION` | `1` | Enable flash attention for faster computation |
+| `OLLAMA_GPU_LAYERS` | `99` | Offload all layers to GPU (requires NVIDIA GPU with CUDA) |
+
+### Verify Configuration
+
+```bash
+# Check if model stays loaded
+ollama ps
+
+# Should show "UNTIL: Forever" after running a model
+```
+
+### Hardware Recommendations
+
+| Component | Minimum | Recommended |
+|-----------|---------|-------------|
+| RAM | 16GB (7B models) | 32GB+ (13B+ models) |
+| GPU VRAM | 8GB | 16GB+ |
+| CPU | 8 cores | 12+ cores |
+
 ## Quick Start
 
 ```bash

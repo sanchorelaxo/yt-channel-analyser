@@ -7,6 +7,9 @@ archives/
 # Analysis reports
 narrative_analysis_*.md
 
+# Old Channel lists
+channels_*.txt
+
 # Transcripts - temp files before archiving
 transcripts/
 
