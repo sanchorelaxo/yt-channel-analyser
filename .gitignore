@@ -1,0 +1,23 @@
+# Archives - processed transcripts
+archives/
+
+# State file - tracks processed videos
+.yt_monitor_state.json
+
+# Analysis reports
+narrative_analysis_*.md
+
+# Transcripts - temp files before archiving
+transcripts/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

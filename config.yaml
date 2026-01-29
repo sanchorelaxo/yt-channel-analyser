@@ -1,0 +1,31 @@
+# YouTube Channel Monitor Configuration
+# CRON: 0 6 * * *  (daily at 6:00 AM)
+# Example crontab entry:
+#   0 6 * * * /usr/bin/python3 /home/rjodouin/Documents/git/yt-channel-analyser/channel_monitor.py --config /home/rjodouin/Documents/git/yt-channel-analyser/config.yaml >> /var/log/yt_monitor.log 2>&1
+
+# YTScribe API key (or set YTSCRIBE_API_KEY environment variable)
+api_key: "yts__sydieDJ-F6kxXXXX"
+
+# Path to channel list file (one @handle per line)
+channel_list: "./channels.txt"
+
+# Output directory for transcript files
+output_dir: "./transcripts"
+
+# Long-form video filtering
+long_form_only: true
+long_form_length_minutes: 10
+
+# Max videos to check per channel (most recent first)
+videos_per_channel: 1
+
+# State file to track last run and processed videos
+state_file: "./.yt_monitor_state.json"
+
+# Archive settings - move processed transcripts here after analysis
+archives_dir: "./archives"
+archives_lifespan_days: 30  # Delete archived files older than this (0 = keep forever)
+
+# Narrative Analyzer settings (for yt_narrative_analyzer.py)
+ollama_host: "http://localhost:11434"
+ollama_model: "llama3.1:latest"
